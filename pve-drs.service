@@ -1,0 +1,16 @@
+[Unit]
+Description=PVE DRS - Proxmox VM/CT Load Balancer
+After=network.target pve-cluster.service
+Wants=pve-cluster.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/pve-drs --config /etc/pve-drs/config.yaml
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pve-drs
+
+[Install]
+WantedBy=multi-user.target

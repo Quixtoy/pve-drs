@@ -1,0 +1,34 @@
+# pve-drs configuration
+# Balance check interval
+interval: 60s
+
+# Lock file on shared pmxcfs for leader election
+leader_lock_path: /etc/pve/priv/pve-drs.lock
+
+# Proxmox API connection
+api:
+  base_url: https://127.0.0.1:8006
+  token_id: root@pam!pve-drs
+  token_secret: CHANGEME
+  insecure_skip_tls: true
+
+# Balance parameters
+balance:
+  # Migrate when CPU or memory stddev across nodes exceeds these thresholds (percent)
+  cpu_stddev_threshold: 15.0
+  mem_stddev_threshold: 15.0
+
+  # Minimum time between migrations
+  migration_cooldown: 5m
+
+  # Maximum migrations per balance cycle
+  max_migrations_per_run: 2
+
+  # Nodes to exclude from balancing
+  exclude_nodes: []
+
+  # VM/CT IDs to never migrate
+  exclude_vmids: []
+
+  # Set to false to enable actual migrations
+  dry_run: true
